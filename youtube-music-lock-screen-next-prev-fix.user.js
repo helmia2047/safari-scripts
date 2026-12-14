@@ -5,24 +5,27 @@
 // ==/UserScript==
 
 (function() {
-  if ('mediaSession' in navigator) {
-    const origSetHandler = navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
-    navigator.mediaSession.setActionHandler = function(action, handler) {
-      if (action === 'seekbackward' || action === 'seekforward') {
-        return origSetHandler(action, null);
-      }
-      return origSetHandler(action, handler);
-    };
+    if (location.hostname !== 'music.youtube.com') return;
 
-    setInterval(() => {
-      origSetHandler('seekbackward', null);
-      origSetHandler('seekforward', null);
-      origSetHandler('previoustrack', () => {
-        document.querySelector('.previous-button')?.click();
-      });
-      origSetHandler('nexttrack', () => {
-        document.querySelector('.next-button')?.click();
-      });
-    }, 3000);
-  }
+    if ('mediaSession' in navigator) {
+        const origSetHandler = navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
+        navigator.mediaSession.setActionHandler = function(action, handler) {
+            if (action === 'seekbackward' || action === 'seekforward') {
+                return origSetHandler(action, null);
+            }
+            return origSetHandler(action, handler);
+        };
+
+        setInterval(() => {
+            origSetHandler('seekbackward', null);
+            origSetHandler('seekforward', null);
+            origSetHandler('previoustrack', () => {
+                document.querySelector('.previous-button')?.click();
+            });
+            origSetHandler('nexttrack', () => {
+                document.querySelector('.next-button')?.click();
+            });
+        }, 3000);
+    }
 })();
+```[span_0](start_span)[span_0](end_span)
